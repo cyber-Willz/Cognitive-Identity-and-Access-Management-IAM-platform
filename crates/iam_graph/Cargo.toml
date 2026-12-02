@@ -1,0 +1,9 @@
+[package]
+name = "iam_graph"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+iam_core = { path = "../iam_core" }
+nexgraph.workspace = true
+anyhow.workspace = true
+serde.workspace = true

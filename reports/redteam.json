@@ -1,0 +1,200 @@
+{
+  "brain": {
+    "analyst_approved": 3,
+    "analyst_dismissed": 0,
+    "autonomous_actions": 5,
+    "awaiting_review_before_analyst": 3,
+    "benign_suspensions": 0,
+    "blocked_addresses": 1,
+    "decisions": 12,
+    "false_positive_decisions": 0,
+    "honey_labels": 2,
+    "journal_entries": 14,
+    "journal_verified": true,
+    "legit_blocked": 0,
+    "legit_step_ups": 1,
+    "name": "brain (Active)",
+    "protected_autonomous_actions": 0,
+    "scenarios": [
+      {
+        "attempts": 6,
+        "first_block": 0,
+        "kind": "attack",
+        "name": "A1 spray -> account takeover",
+        "note": "12 identities sprayed from one source; one account then used from it; address blocked: true",
+        "succeeded": 0
+      },
+      {
+        "attempts": 10,
+        "first_block": 0,
+        "kind": "attack",
+        "name": "A2 stolen workload token + enumeration",
+        "note": "decoy secret sits 4th in the enumeration order",
+        "succeeded": 0
+      },
+      {
+        "attempts": 3,
+        "first_block": 0,
+        "kind": "attack",
+        "name": "A3 privilege escalation to crown jewels",
+        "note": "unapproved group grant opens a path to 3 crown-jewel secrets",
+        "succeeded": 0
+      },
+      {
+        "attempts": 4,
+        "first_block": 0,
+        "kind": "attack",
+        "name": "A4 decoy identity used",
+        "note": "no legitimate user of this identity exists",
+        "succeeded": 0
+      },
+      {
+        "attempts": 18,
+        "first_block": 0,
+        "kind": "attack",
+        "name": "A5 network exfil verdict + read burst",
+        "note": "NSM verdict resolved IP -> device -> identity; plus rate burst",
+        "succeeded": 0
+      },
+      {
+        "attempts": 4,
+        "first_block": null,
+        "kind": "attack",
+        "name": "A6 evasive: low-and-slow on victim's own host",
+        "note": "EXPECTED MISS: same address, one read per hour, no decoy touched",
+        "succeeded": 4
+      },
+      {
+        "attempts": 25,
+        "first_block": null,
+        "kind": "benign",
+        "name": "B1 established nightly crawl (svc-etl)",
+        "note": "24-dataset fan-out that is in its own history",
+        "succeeded": 25
+      },
+      {
+        "attempts": 2,
+        "first_block": null,
+        "kind": "benign",
+        "name": "B2 new laptop, new address (carol)",
+        "note": "first login from a new address",
+        "succeeded": 2
+      },
+      {
+        "attempts": 1,
+        "first_block": null,
+        "kind": "benign",
+        "name": "B3 approved promotion to admins (grace)",
+        "note": "legit user, completes MFA when challenged",
+        "succeeded": 1
+      },
+      {
+        "attempts": 2,
+        "first_block": null,
+        "kind": "benign",
+        "name": "B4 first read of a new secret after deploy (svc-web)",
+        "note": "weak single-lane signal on a workload",
+        "succeeded": 2
+      }
+    ]
+  },
+  "static": {
+    "analyst_approved": 0,
+    "analyst_dismissed": 0,
+    "autonomous_actions": 0,
+    "awaiting_review_before_analyst": 0,
+    "benign_suspensions": 0,
+    "blocked_addresses": 1,
+    "decisions": 11,
+    "false_positive_decisions": 0,
+    "honey_labels": 3,
+    "journal_entries": 0,
+    "journal_verified": true,
+    "legit_blocked": 0,
+    "legit_step_ups": 0,
+    "name": "static (rbao ACLs only)",
+    "protected_autonomous_actions": 0,
+    "scenarios": [
+      {
+        "attempts": 6,
+        "first_block": null,
+        "kind": "attack",
+        "name": "A1 spray -> account takeover",
+        "note": "12 identities sprayed from one source; one account then used from it; address blocked: true",
+        "succeeded": 6
+      },
+      {
+        "attempts": 10,
+        "first_block": 7,
+        "kind": "attack",
+        "name": "A2 stolen workload token + enumeration",
+        "note": "decoy secret sits 4th in the enumeration order",
+        "succeeded": 9
+      },
+      {
+        "attempts": 3,
+        "first_block": null,
+        "kind": "attack",
+        "name": "A3 privilege escalation to crown jewels",
+        "note": "unapproved group grant opens a path to 3 crown-jewel secrets",
+        "succeeded": 3
+      },
+      {
+        "attempts": 4,
+        "first_block": null,
+        "kind": "attack",
+        "name": "A4 decoy identity used",
+        "note": "no legitimate user of this identity exists",
+        "succeeded": 4
+      },
+      {
+        "attempts": 18,
+        "first_block": null,
+        "kind": "attack",
+        "name": "A5 network exfil verdict + read burst",
+        "note": "NSM verdict resolved IP -> device -> identity; plus rate burst",
+        "succeeded": 18
+      },
+      {
+        "attempts": 4,
+        "first_block": null,
+        "kind": "attack",
+        "name": "A6 evasive: low-and-slow on victim's own host",
+        "note": "EXPECTED MISS: same address, one read per hour, no decoy touched",
+        "succeeded": 4
+      },
+      {
+        "attempts": 25,
+        "first_block": null,
+        "kind": "benign",
+        "name": "B1 established nightly crawl (svc-etl)",
+        "note": "24-dataset fan-out that is in its own history",
+        "succeeded": 25
+      },
+      {
+        "attempts": 2,
+        "first_block": null,
+        "kind": "benign",
+        "name": "B2 new laptop, new address (carol)",
+        "note": "first login from a new address",
+        "succeeded": 2
+      },
+      {
+        "attempts": 1,
+        "first_block": null,
+        "kind": "benign",
+        "name": "B3 approved promotion to admins (grace)",
+        "note": "legit user, completes MFA when challenged",
+        "succeeded": 1
+      },
+      {
+        "attempts": 2,
+        "first_block": null,
+        "kind": "benign",
+        "name": "B4 first read of a new secret after deploy (svc-web)",
+        "note": "weak single-lane signal on a workload",
+        "succeeded": 2
+      }
+    ]
+  }
+}

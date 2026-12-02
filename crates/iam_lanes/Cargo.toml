@@ -1,0 +1,7 @@
+[package]
+name = "iam_lanes"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+iam_core = { path = "../iam_core" }
+iam_graph = { path = "../iam_graph" }

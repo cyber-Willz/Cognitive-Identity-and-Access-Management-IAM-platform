@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/iam_core", "crates/iam_graph", "crates/iam_lanes", "crates/iam_cognition",
+  "crates/iam_enforce", "crates/iam_brain", "crates/iam_server", "crates/iam_sim",
+]
+# vendored source archives keep their own workspaces / lockfiles
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "1"
+parking_lot = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "signal"] }
+axum = "0.8"
+
+# the three systems, as path dependencies on the vendored archives
+nexgraph        = { path = "vendor/nexgraph/nexgraph", default-features = false }
+nexcortex       = { path = "vendor/nexcortex", default-features = false }
+rbao-core       = { path = "vendor/rbao/crates/rbao-core" }
+rl_decision     = { path = "vendor/nsm_stack/rl_decision" }
+review_queue    = { path = "vendor/nsm_stack/review_queue" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4

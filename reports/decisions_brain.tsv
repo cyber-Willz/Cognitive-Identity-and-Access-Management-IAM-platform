@@ -1,0 +1,12 @@
+d00001	28830	addr:198.51.100.7	lane:spray	AddressBlocked	p=0.00	BlockAddress
+d00002	28830	id:dave	risk-threshold	Graduated	p=0.85	StepUp
+d00004	28830	id:dave	verdict	Applied	p=0.87	SuspendStandard
+d00005	36030	id:svc-backup	verdict	Applied	p=0.86	SuspendStandard
+d00006	43230	id:alice	risk-threshold	Graduated	p=0.80	StepUp
+d00008	43232	id:alice	verdict	Applied	p=0.88	SuspendStandard
+d00009	43232	id:alice	verdict	Applied	p=0.94	SuspendStandard
+d00010	50430	id:svc-legacy-admin	verdict	Applied	p=0.97	SuspendExtended
+d00011	50430	id:svc-legacy-admin	verdict	Applied	p=1.00	SuspendExtended
+d00012	57630	id:svc-payments	verdict	Applied	p=0.91	SuspendStandard
+d00013	57632	id:svc-payments	verdict	Applied	p=0.94	SuspendStandard
+d00014	97280	id:carol	risk-threshold	Graduated	p=0.50	StepUp

@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cognitive IAM — Security Brain</title>
+<style>
+:root{--bg:#0f1419;--fg:#e6edf3;--mut:#8b98a5;--card:#161d26;--bd:#263140;--ac:#4aa3ff;--bad:#ff6b6b;--ok:#4cc38a;--warn:#f5b942}
+@media(prefers-color-scheme:light){:root{--bg:#f6f8fa;--fg:#1f2328;--mut:#59636e;--card:#fff;--bd:#d0d7de;--ac:#0969da;--bad:#cf222e;--ok:#1a7f37;--warn:#9a6700}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--bd);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0}main{padding:16px 20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+section{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;overflow:auto;max-width:100%}
+h2{font-size:13px;margin:0 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--bd);vertical-align:top}
+button,select,input{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:5px 9px;font:inherit}
+button{cursor:pointer}button:hover{border-color:var(--ac)}.pill{padding:1px 7px;border-radius:10px;border:1px solid var(--bd);font-size:12px}
+.Applied{color:var(--bad)}.AwaitingReview{color:var(--warn)}.Dismissed,.Graduated{color:var(--ok)}.Shadow{color:var(--mut)}
+small{color:var(--mut)}code{font-family:ui-monospace,monospace;font-size:12px}
+</style></head><body>
+<header><h1>Cognitive IAM · Security Brain</h1>
+<label>Mode <select id="mode"><option>Shadow</option><option>Advisory</option><option>Active</option></select></label>
+<label>Admin token <input id="tok" type="password" size="22" placeholder="Bearer token"></label>
+<span id="stat"></span></header>
+<main>
+<section><h2>Awaiting human review</h2><div id="review"></div></section>
+<section><h2>Active postures</h2><div id="postures"></div></section>
+<section style="grid-column:1/-1"><h2>Decisions</h2><div id="dec"></div></section>
+<section><h2>Demo attacks (lab)</h2><button data-s="honey">Decoy touch (svc-web)</button> <button data-s="enumerate">Token + enumeration (svc-backup)</button> <button data-s="privesc">Privilege grant (alice)</button><div id="demo"><small>Runs through the real rbao gateway on the demo enterprise.</small></div></section>
+<section><h2>Graph</h2><div id="graph"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H=()=>({'content-type':'application/json','authorization':'Bearer '+$('#tok').value});
+async function g(p){const r=await fetch(p,{headers:H()});return r.json()}
+async function p(u,b){const r=await fetch(u,{method:'POST',headers:H(),body:JSON.stringify(b||{})});return r.json()}
+async function load(){
+ try{const s=await g('/v1/stats');$('#mode').value=s.mode;
+  $('#stat').innerHTML=`<span class="pill">${s.graph.nodes} nodes</span> <span class="pill">${s.graph.edges} edges</span> <span class="pill">${s.brain.decisions} decisions</span> <span class="pill">journal ${s.journal_ok?'verified':'BROKEN'}</span>`;
+  $('#postures').innerHTML='<table><tr><th>Identity</th><th>Level</th><th>Until</th><th></th></tr>'+s.postures.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1].level)}</td><td>${esc(x[1].until??'human')}</td><td><button data-lift="${esc(x[0])}">Lift</button></td></tr>`).join('')+'</table>';
+  const d=await g('/v1/decisions?limit=60');
+  $('#dec').innerHTML='<table><tr><th>ID</th><th>Entity</th><th>Trigger</th><th>Lanes</th><th>P(mal)</th><th>Action</th><th>Status</th></tr>'+d.reverse().map(x=>`<tr title="${esc(x.explanation)}"><td>${x.id}</td><td>${esc(x.entity)}</td><td>${esc(x.trigger)}</td><td>${esc(x.lanes.join(', '))}</td><td>${x.p_malicious.toFixed(2)}</td><td>${esc(x.iam_action)}</td><td class="${x.status}">${x.status}</td></tr>`).join('')+'</table>';
+  const r=await g('/v1/review');
+  $('#review').innerHTML=r.length?r.map(x=>`<div style="margin-bottom:10px"><b>${esc(x.entity)}</b> <small>${x.id} · P=${x.p_malicious.toFixed(2)} · proposed ${esc(x.iam_action)}${x.protected?' · PROTECTED':''}</small><br><small>${esc(x.evidence.join(' | '))}</small><br><small>${esc(x.explanation)}</small><br><button data-ap="${x.id}">Confirm malicious</button> <button data-dis="${x.id}">Dismiss</button></div>`).join(''):'<small>Nothing pending.</small>';
+  const c=await g('/v1/graph/chokepoints');
+  $('#graph').innerHTML='<b>Chokepoints</b> <small>(Entry → Crown)</small><table>'+c.slice(0,8).map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1].toFixed(3)}</td></tr>`).join('')+'</table>';
+ }catch(e){$('#stat').textContent='waiting for token / server…'}}
+document.addEventListener('click',async e=>{const t=e.target;
+ if(t.dataset.ap){await p('/v1/review/'+t.dataset.ap,{operator:'console',approve:true,rationale:'confirmed in console'});load()}
+ if(t.dataset.dis){await p('/v1/review/'+t.dataset.dis,{operator:'console',approve:false,rationale:'dismissed in console'});load()}
+ if(t.dataset.lift){await p('/v1/lift',{identity:t.dataset.lift,operator:'console'});load()}
+ if(t.dataset.s){const r=await p('/v1/demo/run/'+t.dataset.s);$('#demo').innerHTML='<pre><code>'+esc(JSON.stringify(r,null,1))+'</code></pre>';load()}});
+$('#mode').onchange=async()=>{await p('/v1/mode',{mode:$('#mode').value});load()};
+setInterval(load,4000);load();
+</script></body></html>

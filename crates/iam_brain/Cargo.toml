@@ -1,0 +1,15 @@
+[package]
+name = "iam_brain"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+iam_core = { path = "../iam_core" }
+iam_graph = { path = "../iam_graph" }
+iam_lanes = { path = "../iam_lanes" }
+iam_cognition = { path = "../iam_cognition" }
+iam_enforce = { path = "../iam_enforce" }
+rl_decision.workspace = true
+review_queue.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true

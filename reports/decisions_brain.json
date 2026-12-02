@@ -1,0 +1,488 @@
+[
+  {
+    "id": "d00001",
+    "ts": 28830,
+    "entity": "addr:198.51.100.7",
+    "trigger": "lane:spray",
+    "severity": "High",
+    "lanes": [
+      "GraphShape"
+    ],
+    "evidence": [
+      "GraphShape: credential fan-in: 12 identities failed from one source"
+    ],
+    "p_malicious": 0.0,
+    "uncertainty": 0.0,
+    "rl_action": "-",
+    "iam_action": "BlockAddress",
+    "mode": "Active",
+    "status": "AddressBlocked",
+    "honey": false,
+    "protected": false,
+    "shield": [],
+    "exposure": 0.0,
+    "at_risk_next": [],
+    "explanation": "credential fan-in: 12 identities failed from one source",
+    "cognition_note": null,
+    "reviewed_by": null,
+    "label": null
+  },
+  {
+    "id": "d00002",
+    "ts": 28830,
+    "entity": "id:dave",
+    "trigger": "risk-threshold",
+    "severity": "Low",
+    "lanes": [],
+    "evidence": [],
+    "p_malicious": 0.85,
+    "uncertainty": 0.0,
+    "rl_action": "-",
+    "iam_action": "StepUp",
+    "mode": "Active",
+    "status": "Graduated",
+    "honey": false,
+    "protected": false,
+    "shield": [],
+    "exposure": 0.0,
+    "at_risk_next": [],
+    "explanation": "single-lane risk 0.85 crossed 0.45; reversible step-up only",
+    "cognition_note": null,
+    "reviewed_by": null,
+    "label": null
+  },
+  {
+    "id": "d00004",
+    "ts": 28830,
+    "entity": "id:dave",
+    "trigger": "verdict",
+    "severity": "High",
+    "lanes": [
+      "Secrets",
+      "Intel"
+    ],
+    "evidence": [
+      "Intel: source 198.51.100.7 is flagged/IOC",
+      "Secrets: credential used from new remote 198.51.100.7"
+    ],
+    "p_malicious": 0.8650511753551757,
+    "uncertainty": 1.0,
+    "rl_action": "BanStandard",
+    "iam_action": "SuspendStandard",
+    "mode": "Active",
+    "status": "Applied",
+    "honey": false,
+    "protected": false,
+    "shield": [
+      "BanExtended needs >=2 lanes, high risk and low model uncertainty"
+    ],
+    "exposure": 0.3848360224561984,
+    "at_risk_next": [
+      [
+        "res:app/web-config",
+        1.0
+      ],
+      [
+        "grp:eng",
+        0.9903587277961753
+      ],
+      [
+        "dev:lt-dave",
+        0.9175378724114713
+      ],
+      [
+        "res:ci/token",
+        0.8551911610137742
+      ],
+      [
+        "res:eng/repo",
+        0.8551911610137742
+      ]
+    ],
+    "explanation": "id:dave corroborated by 2 lane(s) [Secrets, Intel]; P(malicious)=0.87, uncertainty=1.00; proposed SuspendStandard. Cognition: Given evidence on id:dave (0.68), id:dave (0.25), res:app/web-config (Resource) is the strongest candidate: it keeps the most activity in the recurrent network after the evidence stops (salience 1.00; the next is 0.99). It is 2 hop(s) from the evidence via id:dave -> dev:lt-dave -> res:app/web-config. Plain diffusion would have ranked it 12; recurrent propagation along delayed excitatory/inhibitory paths moved it up. Runner-up: grp:eng (Group). Confidence 0.26 is a heuristic, not a probability; verify against the caveats before acting.",
+    "cognition_note": null,
+    "reviewed_by": "oracle-analyst",
+    "label": true
+  },
+  {
+    "id": "d00005",
+    "ts": 36030,
+    "entity": "id:svc-backup",
+    "trigger": "verdict",
+    "severity": "High",
+    "lanes": [
+      "Secrets",
+      "Intel"
+    ],
+    "evidence": [
+      "Intel: source 198.51.100.7 is flagged/IOC",
+      "Secrets: credential used from new remote 198.51.100.7"
+    ],
+    "p_malicious": 0.8588997527150248,
+    "uncertainty": 1.0,
+    "rl_action": "BanStandard",
+    "iam_action": "SuspendStandard",
+    "mode": "Active",
+    "status": "Applied",
+    "honey": false,
+    "protected": false,
+    "shield": [
+      "BanExtended needs >=2 lanes, high risk and low model uncertainty"
+    ],
+    "exposure": 0.32884619718498337,
+    "at_risk_next": [
+      [
+        "role:wl-svc-backup",
+        1.0
+      ],
+      [
+        "dev:host-svc-backup",
+        0.8276632935936867
+      ],
+      [
+        "res:app/web-config",
+        0.7875753792975116
+      ],
+      [
+        "res:app/db-ro",
+        0.7307693270777408
+      ],
+      [
+        "res:app/cache",
+        0.6911859325079475
+      ]
+    ],
+    "explanation": "id:svc-backup corroborated by 2 lane(s) [Secrets, Intel]; P(malicious)=0.86, uncertainty=1.00; proposed SuspendStandard. Cognition: Given evidence on id:svc-backup (0.68), id:svc-backup (0.25), role:wl-svc-backup (Role) is the strongest candidate: it keeps the most activity in the recurrent network after the evidence stops (salience 1.00; the next is 0.83). It is 1 hop(s) from the evidence via id:svc-backup -> role:wl-svc-backup. Plain diffusion would have ranked it 2; recurrent propagation along delayed excitatory/inhibitory paths moved it up. Runner-up: dev:host-svc-backup (Device). Confidence 0.74 is a heuristic, not a probability; verify against the caveats before acting.",
+    "cognition_note": null,
+    "reviewed_by": "oracle-analyst",
+    "label": true
+  },
+  {
+    "id": "d00006",
+    "ts": 43230,
+    "entity": "id:alice",
+    "trigger": "risk-threshold",
+    "severity": "Low",
+    "lanes": [],
+    "evidence": [],
+    "p_malicious": 0.8,
+    "uncertainty": 0.0,
+    "rl_action": "-",
+    "iam_action": "StepUp",
+    "mode": "Active",
+    "status": "Graduated",
+    "honey": false,
+    "protected": false,
+    "shield": [],
+    "exposure": 0.0,
+    "at_risk_next": [],
+    "explanation": "single-lane risk 0.80 crossed 0.45; reversible step-up only",
+    "cognition_note": null,
+    "reviewed_by": null,
+    "label": null
+  },
+  {
+    "id": "d00008",
+    "ts": 43232,
+    "entity": "id:alice",
+    "trigger": "verdict",
+    "severity": "High",
+    "lanes": [
+      "Path",
+      "Intel"
+    ],
+    "evidence": [
+      "Path: grant to admins opened a path to a crown jewel (cost 3.0)",
+      "Intel: source 198.51.100.7 is flagged/IOC"
+    ],
+    "p_malicious": 0.8764993921272392,
+    "uncertainty": 1.0,
+    "rl_action": "BanStandard",
+    "iam_action": "SuspendStandard",
+    "mode": "Active",
+    "status": "Applied",
+    "honey": false,
+    "protected": false,
+    "shield": [
+      "BanExtended needs >=2 lanes, high risk and low model uncertainty"
+    ],
+    "exposure": 0.3548851444094413,
+    "at_risk_next": [
+      [
+        "grp:eng",
+        1.0
+      ],
+      [
+        "dev:lt-alice",
+        0.9104228550318458
+      ],
+      [
+        "res:app/web-config",
+        0.9023251212180089
+      ],
+      [
+        "res:ci/token",
+        0.7886336542432029
+      ],
+      [
+        "res:eng/repo",
+        0.7886336542432029
+      ]
+    ],
+    "explanation": "id:alice corroborated by 2 lane(s) [Path, Intel]; P(malicious)=0.88, uncertainty=1.00; proposed SuspendStandard. Cognition: Given evidence on id:alice (0.64), id:alice (0.68), grp:eng (Group) is the strongest candidate: it keeps the most activity in the recurrent network after the evidence stops (salience 1.00; the next is 0.91). It is 1 hop(s) from the evidence via id:alice -> grp:eng. Plain diffusion would have ranked it 2; recurrent propagation along delayed excitatory/inhibitory paths moved it up. Runner-up: dev:lt-alice (Device). Confidence 0.67 is a heuristic, not a probability; verify against the caveats before acting.",
+    "cognition_note": null,
+    "reviewed_by": "oracle-analyst",
+    "label": true
+  },
+  {
+    "id": "d00009",
+    "ts": 43232,
+    "entity": "id:alice",
+    "trigger": "verdict",
+    "severity": "Critical",
+    "lanes": [
+      "Path",
+      "Secrets",
+      "Intel"
+    ],
+    "evidence": [
+      "Path: grant to admins opened a path to a crown jewel (cost 3.0)",
+      "Intel: source 198.51.100.7 is flagged/IOC",
+      "Secrets: credential used from new remote 198.51.100.7"
+    ],
+    "p_malicious": 0.9398953685688117,
+    "uncertainty": 1.0,
+    "rl_action": "BanStandard",
+    "iam_action": "SuspendStandard",
+    "mode": "Active",
+    "status": "Applied",
+    "honey": false,
+    "protected": false,
+    "shield": [
+      "BanExtended needs >=2 lanes, high risk and low model uncertainty"
+    ],
+    "exposure": 0.36068939537234757,
+    "at_risk_next": [
+      [
+        "res:app/web-config",
+        1.0
+      ],
+      [
+        "grp:eng",
+        0.8133005727741689
+      ],
+      [
+        "res:ci/token",
+        0.8015319897163279
+      ],
+      [
+        "res:eng/repo",
+        0.8015319897163279
+      ],
+      [
+        "res:eng/wiki",
+        0.8015319897163279
+      ]
+    ],
+    "explanation": "id:alice corroborated by 3 lane(s) [Path, Secrets, Intel]; P(malicious)=0.94, uncertainty=1.00; proposed SuspendStandard. Cognition: Given evidence on id:alice (0.64), id:alice (0.68), id:alice (0.25), res:app/web-config (Resource) is the strongest candidate: it keeps the most activity in the recurrent network after the evidence stops (salience 1.00; the next is 0.81). It is 2 hop(s) from the evidence via id:alice -> dev:lt-alice -> res:app/web-config. Plain diffusion would have ranked it 15; recurrent propagation along delayed excitatory/inhibitory paths moved it up. Runner-up: grp:eng (Group). Confidence 0.38 is a heuristic, not a probability; verify against the caveats before acting.",
+    "cognition_note": null,
+    "reviewed_by": null,
+    "label": null
+  },
+  {
+    "id": "d00010",
+    "ts": 50430,
+    "entity": "id:svc-legacy-admin",
+    "trigger": "verdict",
+    "severity": "Critical",
+    "lanes": [
+      "Honey"
+    ],
+    "evidence": [
+      "Honey: decoy touched (id:svc-legacy-admin)"
+    ],
+    "p_malicious": 0.9732465684972574,
+    "uncertainty": 1.0,
+    "rl_action": "BanExtended",
+    "iam_action": "SuspendExtended",
+    "mode": "Active",
+    "status": "Applied",
+    "honey": true,
+    "protected": false,
+    "shield": [
+      "honeytoken: containment floor is BanStandard"
+    ],
+    "exposure": 0.0,
+    "at_risk_next": [],
+    "explanation": "id:svc-legacy-admin corroborated by 1 lane(s) [Honey]; P(malicious)=0.97, uncertainty=1.00; proposed SuspendExtended. Cognition: n/a",
+    "cognition_note": "case too small for spectral reasoning (7 entities)",
+    "reviewed_by": null,
+    "label": true
+  },
+  {
+    "id": "d00011",
+    "ts": 50430,
+    "entity": "id:svc-legacy-admin",
+    "trigger": "verdict",
+    "severity": "Critical",
+    "lanes": [
+      "Honey",
+      "Intel"
+    ],
+    "evidence": [
+      "Honey: decoy touched (id:svc-legacy-admin)",
+      "Intel: source 198.51.100.7 is flagged/IOC"
+    ],
+    "p_malicious": 0.9994947740370009,
+    "uncertainty": 1.0,
+    "rl_action": "BanExtended",
+    "iam_action": "SuspendExtended",
+    "mode": "Active",
+    "status": "Applied",
+    "honey": true,
+    "protected": false,
+    "shield": [
+      "honeytoken: containment floor is BanStandard"
+    ],
+    "exposure": 0.0,
+    "at_risk_next": [],
+    "explanation": "id:svc-legacy-admin corroborated by 2 lane(s) [Honey, Intel]; P(malicious)=1.00, uncertainty=1.00; proposed SuspendExtended. Cognition: n/a",
+    "cognition_note": "case too small for spectral reasoning (7 entities)",
+    "reviewed_by": null,
+    "label": true
+  },
+  {
+    "id": "d00012",
+    "ts": 57630,
+    "entity": "id:svc-payments",
+    "trigger": "verdict",
+    "severity": "High",
+    "lanes": [
+      "Secrets",
+      "Intel"
+    ],
+    "evidence": [
+      "Intel: source 198.51.100.7 is flagged/IOC",
+      "Secrets: credential used from new remote 198.51.100.7"
+    ],
+    "p_malicious": 0.906720955165172,
+    "uncertainty": 1.0,
+    "rl_action": "BanStandard",
+    "iam_action": "SuspendStandard",
+    "mode": "Active",
+    "status": "Applied",
+    "honey": false,
+    "protected": false,
+    "shield": [
+      "BanExtended needs >=2 lanes, high risk and low model uncertainty"
+    ],
+    "exposure": 0.3891761562101046,
+    "at_risk_next": [
+      [
+        "role:wl-svc-payments",
+        1.0
+      ],
+      [
+        "res:app/db-ro",
+        0.854321761866827
+      ],
+      [
+        "dev:host-svc-payments",
+        0.8475722347205977
+      ],
+      [
+        "res:app/api-keys",
+        0.7338501386739033
+      ],
+      [
+        "res:fin/ledger",
+        0.7075930112910992
+      ]
+    ],
+    "explanation": "id:svc-payments corroborated by 2 lane(s) [Secrets, Intel]; P(malicious)=0.91, uncertainty=1.00; proposed SuspendStandard. Cognition: Given evidence on id:svc-payments (0.68), id:svc-payments (0.25), role:wl-svc-payments (Role) is the strongest candidate: it keeps the most activity in the recurrent network after the evidence stops (salience 1.00; the next is 0.85). It is 1 hop(s) from the evidence via id:svc-payments -> role:wl-svc-payments. Plain diffusion would have ranked it 2; recurrent propagation along delayed excitatory/inhibitory paths moved it up. Runner-up: res:app/db-ro (Resource). Confidence 0.69 is a heuristic, not a probability; verify against the caveats before acting.",
+    "cognition_note": null,
+    "reviewed_by": null,
+    "label": null
+  },
+  {
+    "id": "d00013",
+    "ts": 57632,
+    "entity": "id:svc-payments",
+    "trigger": "verdict",
+    "severity": "Critical",
+    "lanes": [
+      "Secrets",
+      "Network",
+      "Intel"
+    ],
+    "evidence": [
+      "Intel: source 198.51.100.7 is flagged/IOC",
+      "Secrets: credential used from new remote 198.51.100.7",
+      "Intel: source 198.51.100.7 is flagged/IOC",
+      "Secrets: credential used from new remote 198.51.100.7",
+      "Network: network verdict ExfilBurst on a device holding their session"
+    ],
+    "p_malicious": 0.9358294028796731,
+    "uncertainty": 1.0,
+    "rl_action": "BanStandard",
+    "iam_action": "SuspendStandard",
+    "mode": "Active",
+    "status": "Applied",
+    "honey": false,
+    "protected": false,
+    "shield": [
+      "BanExtended needs >=2 lanes, high risk and low model uncertainty"
+    ],
+    "exposure": 0.45,
+    "at_risk_next": [
+      [
+        "res:app/db-ro",
+        1.0
+      ],
+      [
+        "role:wl-svc-payments",
+        0.9827588369735992
+      ],
+      [
+        "role:wl-svc-etl",
+        0.9280635754889306
+      ],
+      [
+        "dev:host-svc-payments",
+        0.8255683787109451
+      ],
+      [
+        "dev:host-svc-etl",
+        0.7321443200771853
+      ]
+    ],
+    "explanation": "id:svc-payments corroborated by 3 lane(s) [Secrets, Network, Intel]; P(malicious)=0.94, uncertainty=1.00; proposed SuspendStandard. Cognition: Given evidence on id:svc-payments (0.68), id:svc-payments (0.25), id:svc-payments (0.68), id:svc-payments (0.25), id:svc-payments (0.58), res:app/db-ro (Resource) is the strongest candidate: it keeps the most activity in the recurrent network after the evidence stops (salience 1.00; the next is 0.98). It is 2 hop(s) from the evidence via id:svc-payments -> role:wl-svc-payments -> res:app/db-ro. Plain diffusion would have ranked it 6; recurrent propagation along delayed excitatory/inhibitory paths moved it up. Runner-up: role:wl-svc-payments (Role). Confidence 0.27 is a heuristic, not a probability; verify against the caveats before acting.",
+    "cognition_note": null,
+    "reviewed_by": null,
+    "label": null
+  },
+  {
+    "id": "d00014",
+    "ts": 97280,
+    "entity": "id:carol",
+    "trigger": "risk-threshold",
+    "severity": "Low",
+    "lanes": [],
+    "evidence": [],
+    "p_malicious": 0.5,
+    "uncertainty": 0.0,
+    "rl_action": "-",
+    "iam_action": "StepUp",
+    "mode": "Active",
+    "status": "Graduated",
+    "honey": false,
+    "protected": false,
+    "shield": [],
+    "exposure": 0.0,
+    "at_risk_next": [],
+    "explanation": "single-lane risk 0.50 crossed 0.45; reversible step-up only",
+    "cognition_note": null,
+    "reviewed_by": null,
+    "label": null
+  }
+]
