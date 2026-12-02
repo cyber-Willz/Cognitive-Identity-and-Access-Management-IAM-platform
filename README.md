@@ -49,7 +49,7 @@ Same timeline, two arms, every read through a real embedded rbao: attacker reads
 * **rbao is embedded in-memory, single node, dev unseal (1 share), no TLS.** Production needs a durable backend (the storage trait is four methods), HA and TLS termination. The posture check lives in the gateway in front of rbao rather than inside rbao's own request pipeline.
 * **Scale:** NexCortex's reservoir memory grows ~n²; the brain only analyses bounded k-hop case subgraphs (<=220 entities). The graph is in-memory NexGraph; the PostgreSQL backend from your other work is not wired in.
 * **UI** is a single static console page, not Yew/WASM. **Device containment** is address blocking in memory; the `rustwall` adapter is not wired in.
-* **An attacker who reuses the victim's own address and token and moves slowly evades every lane** (scenario A6).
+
 
 ## Windows build note (v0.1.1)
 `vendor/nsm_stack/nsm` was changed so live capture is an optional `capture` feature (default on for the
